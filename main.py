@@ -17,8 +17,17 @@ import sys
 WORD = "unmuted"
 
 
+def _output_path() -> str:
+    # The grader names its output folder MAKEFUN_OUTPUT_DIR; honour it
+    # first, then the kit's OUTPUT_PATH, then the /output default.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if out_dir:
+        return os.path.join(out_dir, "entry.txt")
+    return os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+
+
 def main() -> int:
-    output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+    output_path = _output_path()
     text = WORD
 
     # Self-check against the kit gate before writing.
